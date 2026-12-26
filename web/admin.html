@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KESKIN TV — Uzaktan Yönetim Paneli</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #081428; color: #e2e8f0; margin: 0; padding: 24px 16px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { color: #38bdf8; margin: 0 0 6px; font-size: 26px; }
+  .sub { color: #94a3b8; margin-bottom: 22px; font-size: 14px; }
+  .card { background: #131f36; border: 1px solid #263859; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+  h2 { margin: 0 0 12px; color: #7dd3fc; font-size: 18px; }
+  label { display: block; font-size: 13px; color: #94a3b8; margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #091120; color: #fff; font-size: 14px; }
+  button { padding: 9px 14px; border-radius: 8px; border: 0; background: #0ea5e9; color: #041018; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 10px; }
+  button.sec { background: #334155; color: #fff; margin-left: 6px; }
+  button.warn { background: #d97706; color: #fff; }
+  button.ok { background: #16a34a; color: #fff; }
+  button.del { background: #dc2626; color: #fff; }
+  .btn-sm { padding: 6px 10px; margin: 2px 0 2px 6px; font-size: 12px; }
+  .pl-row { padding: 12px 14px; background: #0b1426; border: 1px solid #243656; border-radius: 10px; margin-bottom: 10px; }
+  .pl-row.disabled { opacity: 0.55; border-style: dashed; }
+  .pl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pl-info { flex: 1; min-width: 240px; }
+  .pl-url { font-size: 12px; color: #64748b; word-break: break-all; margin-top: 4px; }
+  .pl-actions { display: flex; flex-wrap: wrap; align-items: center; }
+  .pl-edit { margin-top: 10px; padding-top: 10px; border-top: 1px solid #243656; display: none; }
+  .tag { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 6px; margin-right: 6px; }
+  .tag-act { background: #16a34a; color: #fff; }
+  .tag-on { background: #0369a1; color: #e0f2fe; }
+  .tag-off { background: #475569; color: #e2e8f0; }
+  #msg { padding: 12px 16px; border-radius: 10px; background: #064e3b; color: #6ee7b7; display: none; margin-bottom: 16px; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>KESKIN TV — Uzaktan Yönetim Paneli</h1>
+  <div class="sub">Telefon veya bilgisayardan M3U / M3U8 listelerini ekleyin, güncelleyin, aktif/pasif yapın. Değişiklikler Air 7200'e anında yansır.</div>
+  <div id="msg"></div>
+
+  <div class="card">
+    <h2>Yeni M3U / M3U8 Listesi Ekle</h2>
+    <label>Liste Adı</label>
+    <input id="pl-name" placeholder="Örn: Ev IPTV Listem">
+    <label>M3U / M3U8 URL</label>
+    <input id="pl-url" placeholder="http://.../get.php?username=...&password=...&type=m3u_plus&output=ts">
+    <button onclick="addPlaylist(true)">Ekle ve Varsayılan Yap</button>
+    <button class="sec" onclick="addPlaylist(false)">Sadece Ekle</button>
+  </div>
+
+  <div class="card">
+    <h2>Kayıtlı M3U / M3U8 Listeleri (<span id="pl-count">0</span>)</h2>
+    <div id="pl-list">Yükleniyor...</div>
+  </div>
+
+  <div class="card">
+    <h2>Genel & LedVision Ayarları</h2>
+    <label>Ülke Filtresi</label>
+    <select id="country-filter">
+      <option value="all">Tüm Ülkeler (Filtresiz)</option>
+      <option value="tr">Sadece Türkiye (TR)</option>
+    </select>
+    <label>Varsayılan Yayın Modu</label>
+    <select id="stream-mode">
+      <option value="hls">HLS (Donanımsal - Önerilen)</option>
+      <option value="ts">MPEG-TS Köprüsü</option>
+    </select>
+    <label>LedVision Hedef URL</label>
+    <input id="lv-url">
+    <label>OTA Güncelleme Manifest URL (JSON)</label>
+    <input id="ota-url">
+    <button onclick="saveGeneral()">Ayarları Kaydet</button>
+    <button class="sec" onclick="refreshIndex()">↻ Aktif Liste Önbelleğini Yenile</button>
+  </div>
+
+  <div class="card">
+    <h2>Sistem & OTA (<span id="app-ver">v3.9.0</span>)</h2>
+    <div id="ota-status" style="color:#94a3b8;font-size:14px;margin-bottom:8px;">Sunucu hazır.</div>
+    <button onclick="otaCheck()">OTA Sürüm Kontrolü</button>
+  </div>
+</div>
+
+<script>
+const PHP_MODE = !!window.AIR7200_PHP_MODE || location.pathname.indexOf("admin.php") !== -1;
+function api(path) {
+  if (!PHP_MODE) return path;
+  const map = {
+    "/api/settings": "api.php?action=settings",
+    "/api/playlist/add": "api.php?action=playlist_add",
+    "/api/playlist/update": "api.php?action=playlist_update",
+    "/api/playlist/toggle": "api.php?action=playlist_toggle",
+    "/api/playlist/delete": "api.php?action=playlist_delete",
+    "/api/channels?refresh=1": "api.php?action=channels&refresh=1&limit=10",
+    "/api/ota/check": "api.php?action=ota_check"
+  };
+  return map[path] || path;
+}
+
+let state = null;
+function toast(t) {
+  const m = document.getElementById("msg");
+  m.textContent = t;
+  m.style.display = "block";
+  setTimeout(() => m.style.display = "none", 3800);
+}
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+async function load() {
+  const r = await fetch(api("/api/settings"));
+  state = await r.json();
+  document.getElementById("country-filter").value = state.country_filter || "all";
+  document.getElementById("stream-mode").value = state.stream_mode || "hls";
+  document.getElementById("lv-url").value = state.ledvision_url || "";
+  document.getElementById("ota-url").value = state.ota_manifest_url || "";
+  document.getElementById("app-ver").textContent = "v" + (state.app_version || "3.9.0");
+  const pls = state.playlists || [];
+  document.getElementById("pl-count").textContent = pls.length;
+  document.getElementById("pl-list").innerHTML = pls.map((p, i) => {
+    const enabled = (p.enabled !== false);
+    const isAct = (p.id === state.active_playlist_id && enabled);
+    return `
+      <div class="pl-row ${enabled ? '' : 'disabled'}">
+        <div class="pl-top">
+          <div class="pl-info">
+            <div>
+              ${isAct ? '<span class="tag tag-act">VARSAYILAN</span>' : ''}
+              ${enabled ? '<span class="tag tag-on">AKTİF</span>' : '<span class="tag tag-off">PASİF</span>'}
+              <b>${esc(p.name)}</b>
+            </div>
+            <div class="pl-url">${esc(p.url)}</div>
+          </div>
+          <div class="pl-actions">
+            ${(!isAct && enabled) ? `<button class="ok btn-sm" onclick="activate('${esc(p.id)}')">Varsayılan Yap</button>` : ''}
+            <button class="sec btn-sm" onclick="toggleEdit(${i})">Düzenle</button>
+            <button class="${enabled ? 'warn' : 'ok'} btn-sm" onclick="togglePl('${esc(p.id)}')">${enabled ? 'Pasife Al' : 'Aktife Al'}</button>
+            <button class="del btn-sm" onclick="delPl('${esc(p.id)}')">Sil</button>
+          </div>
+        </div>
+        <div class="pl-edit" id="edit-${i}">
+          <label>Liste Adı</label>
+          <input id="en-${i}" value="${esc(p.name)}">
+          <label>M3U / M3U8 URL</label>
+          <input id="eu-${i}" value="${esc(p.url)}">
+          <button class="ok btn-sm" style="margin-left:0;margin-top:10px;" onclick="saveEdit('${esc(p.id)}', ${i})">Kaydet</button>
+          <button class="sec btn-sm" style="margin-top:10px;" onclick="toggleEdit(${i})">İptal</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function toggleEdit(i) {
+  const el = document.getElementById("edit-" + i);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+async function saveEdit(id, i) {
+  const name = document.getElementById("en-" + i).value.trim();
+  const url = document.getElementById("eu-" + i).value.trim();
+  if (!url) return alert("URL boş olamaz.");
+  const r = await fetch(api("/api/playlist/update"), { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({id, name, url}) });
+  if (r.ok) { toast("Liste güncellendi!"); load(); }
+}
+async function addPlaylist(activate) {
+  const name = document.getElementById("pl-name").value.trim();
+  const url = document.getElementById("pl-url").value.trim();
+  if (!url) return alert("Lütfen M3U/M3U8 URL girin.");
+  const r = await fetch(api("/api/playlist/add"), { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({name, url, activate, enabled: true}) });
+  if (r.ok) { document.getElementById("pl-name").value = ""; document.getElementById("pl-url").value = ""; toast("Liste eklendi!"); load(); }
+}
+async function activate(id) {
+  await fetch(api("/api/settings"), { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({active_playlist_id: id}) });
+  toast("Varsayılan liste değiştirildi!"); load();
+}
+async function togglePl(id) {
+  await fetch(api("/api/playlist/toggle"), { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({id}) });
+  toast("Liste aktif/pasif durumu güncellendi!"); load();
+}
+async function delPl(id) {
+  if (!confirm("Bu listeyi silmek istediğinize emin misiniz?")) return;
+  await fetch(api("/api/playlist/delete"), { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({id}) });
+  toast("Liste silindi."); load();
+}
+async function saveGeneral() {
+  await fetch(api("/api/settings"), {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      country_filter: document.getElementById("country-filter").value,
+      stream_mode: document.getElementById("stream-mode").value,
+      ledvision_url: document.getElementById("lv-url").value.trim(),
+      ota_manifest_url: document.getElementById("ota-url").value.trim()
+    })
+  });
+  toast("Genel ayarlar kaydedildi!"); load();
+}
+async function refreshIndex() {
+  toast("Aktif liste sunucuda yeniden indeksleniyor...");
+  const r = await fetch(api("/api/channels?refresh=1"));
+  if (r.ok) toast("Liste önbelleği güncellendi!");
+}
+async function otaCheck() {
+  const r = await fetch(api("/api/ota/check"));
+  const d = await r.json();
+  document.getElementById("ota-status").textContent = d.ok ? d.message : ("Hata: " + d.error);
+}
+load();
+</script>
+</body>
+</html>

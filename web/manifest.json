@@ -1,0 +1,15 @@
+{
+  "version": "6.0.0",
+  "channel": "stable",
+  "release_date": "2026-12-26",
+  "author": "İhsan Keskin • Dijinova Teknoloji",
+  "notes": "KESKIN TV v6.0.0 STABİL — Ayarlar Info & Değişiklik Günlüğü, akıllı ◀/▶ grup gezinme, 10 sn INFO/EPG, Canlı TV USB/PVR kayıt, Dropbear SSH, akıcı tvOS geçiş animasyonları, LedVision SVG ikonlar ve VOD önbellekli dublaj geçişi.",
+  "files": {
+    "iptv_ui.html": "https://dijinova.net/tv/iptv_ui.html",
+    "admin.html": "https://dijinova.net/tv/admin.html",
+    "iptv_server.py": "https://dijinova.net/tv/iptv_server.py"
+  },
+  "playlists": {
+    "hasbahca_tr": "https://dijinova.net/tv/hasbahca_tr_combined.m3u8"
+  }
+}

@@ -1,0 +1,12 @@
+# Runtime data, private settings & caches
+web/data/
+*.log
+*.tmp
+.DS_Store
+
+# Firmware dumps & private keys
+*.ubi
+*.squashfs
+*.bin
+*.key
+settings.json
