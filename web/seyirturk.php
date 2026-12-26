@@ -239,9 +239,10 @@ if ($action === 'categories') {
         $nm = st_clean($r['Name'] ?? $r['name'] ?? $r['title'] ?? '');
         $lnk = st_fix_url($r['Link'] ?? $r['link'] ?? '');
         if ($nm === '' || $lnk === '') continue;
-        // Skip adult & server-side account-only empty endpoints (type=user / watched / foryou / search placeholder)
+        // Skip adult & server-side account/VIP-only endpoints (type=user / watched / foryou / search / sites / studios / ulkeler)
         if (stripos($nm, 'adult') !== false || stripos($lnk, '/Adult/') !== false || stripos($lnk, 'adultiptv') !== false) continue;
         if (stripos($lnk, 'type=user') !== false || stripos($lnk, 'genre=watched') !== false || stripos($lnk, 'foryou.php') !== false || stripos($lnk, '/search.php') !== false) continue;
+        if (preg_match('#/(sites|sites_tv|studios|studios_tv|ulkeler|ulkelerdizi)\.php#i', $lnk)) continue;
         if (strpos($lnk, 'ct=') === false && stripos($lnk, 'beytepe') !== false) {
             $lnk .= (strpos($lnk, '?') !== false ? '&' : '?') . 'ct=1';
         }
@@ -487,7 +488,7 @@ if ($action === 'list') {
     foreach ($rawItems as $r) {
         if (!empty($r['isAdult']) && strval($r['isAdult']) === '1') continue;
         $nm = st_clean($r['Name'] ?? $r['name'] ?? $r['title'] ?? 'Bilinmeyen');
-        if (stripos($nm, 'adult') !== false) continue;
+        if (stripos($nm, 'adult') !== false || stripos($nm, 'vip olman') !== false || stripos(strval($r['Image'] ?? ''), 'no_access.png') !== false) continue;
         if (($kind === 'live' || $kind === 'radio') && $ql !== '' && mb_strpos(mb_strtolower($nm, 'UTF-8'), $ql) === false) continue;
         $yr = substr(strval($r['ReleaseDate'] ?? ''), 0, 4);
         if ($yr === '1900' || $yr === '0000') $yr = '';
