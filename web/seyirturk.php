@@ -503,7 +503,7 @@ if ($action === 'list') {
         $itemType = $isFolder ? 'folder' : ($isLive ? 'live' : ((strtolower(strval($r['Type'] ?? $kind)) === 'tv' || $kind === 'tv') ? 'tv' : 'movie'));
 
         $items[] = [
-            'id' => strval($r['ID'] ?? (count($items) + 1)),
+            'id' => $isLive ? strval(count($items) + 1) : strval($r['ID'] ?? (count($items) + 1)),
             'name' => $nm,
             'type' => $itemType,
             'url' => ($isFolder || $isLive) ? $directLink : '',

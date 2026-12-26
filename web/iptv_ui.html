@@ -3000,7 +3000,8 @@
         stAjax("action=resolve&url=" + encodeURIComponent(item.url), function(st, d) {
           if (st === 200 && d && d.ok && d.play_url) {
             document.getElementById("st-status").innerHTML = (isRad ? "Radyo çalıyor: " : "Canlı oynatılıyor: ") + item.name;
-            playChannel({ id: item.id, name: item.name, url: item.url, directPlayUrl: d.play_url, poster: item.poster || "", category: stCats[stCatIdx] ? stCats[stCatIdx].name : "SeyirTURK", isLive: true, isRadio: isRad });
+            playChannel({ id: (stIdx + 1), name: item.name, url: item.url, directPlayUrl: d.play_url, poster: item.poster || "", category: stCats[stCatIdx] ? stCats[stCatIdx].name : "SeyirTURK", isLive: true, isRadio: isRad });
+            if (currentView === "seyirturk") renderSeyirTurk();
           } else {
             document.getElementById("st-status").innerHTML = (d && d.error) ? d.error : "Yayın açılamadı.";
           }
