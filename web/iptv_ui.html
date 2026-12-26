@@ -892,6 +892,14 @@
       }
     } catch (e) {}
     document.getElementById("standby-curtain").style.display = "none";
+    if (isPlaying) stopVideo();
+    if (oskOpen) closeOsk();
+    if (plModalOpen) closePlModal();
+    try { if (typeof closePhotoViewer === "function" && photoOpen) closePhotoViewer(); } catch (e4) {}
+    setOsd(true);
+    homeZone = "cards";
+    homeIdx = 0;
+    switchView("home");
   }
   function toggleStandby() {
     if (isStandby) wakeFromStandby();
