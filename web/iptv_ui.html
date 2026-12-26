@@ -12,10 +12,10 @@
     font-family: "Open Sans", Arial, sans-serif;
   }
 
-  /* Apple tvOS Dark Navy-Black Glass Canvas (Zero-Lag Opaque Hex for 594MHz MIPS Opera 12) */
+  /* High-Contrast Pure Black + Bright Slate-Blue-Gray + Pure White Palette (Zero-Lag 594MHz MIPS Opera 9.80) */
   #bg-layer {
     position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
-    background: #060d19;
+    background: #000000;
     z-index: 1;
   }
   .orb { display: none; }
@@ -25,21 +25,20 @@
     z-index: 10;
   }
 
-  /* Ultra-Fast Opaque tvOS Glass Surfaces (Pre-Blended over #060d19: Zero MIPS Alpha/Blur Cost!) */
+  /* Crisp High-Contrast Opaque Surfaces (Zero Alpha/Blur/Transition CPU Cost on MIPS) */
   .glass {
-    background: #122036;
-    border: 1px solid #2f4361;
-    border-top: 2px solid #4f688c;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-top: 2px solid #38bdf8;
   }
   .glass-dark {
-    background: #0c1729;
-    border: 1px solid #243550;
-    border-top: 2px solid #3e5373;
+    background: #000000;
+    border: 1px solid #475569;
+    border-top: 2px solid #38bdf8;
   }
   .glass-overlay {
-    background: rgba(9, 17, 32, 0.90);
-    border: 1px solid #334a6b;
-    border-top: 2px solid #567196;
+    background: #000000;
+    border: 2px solid #38bdf8;
   }
 
   /* Floating tvOS Glass Topbar */
@@ -66,31 +65,27 @@
   .top-right { float: right; font-size: 14px; color: #e2ecf8; padding-top: 4px; }
   .pill {
     display: inline-block; padding: 4px 12px; border-radius: 12px;
-    background: #1d2e47;
-    border: 1px solid #3a4f6e;
-    color: #e2ecf8; font-size: 12px; font-weight: bold; margin-left: 7px;
+    background: #334155;
+    border: 1px solid #64748b;
+    color: #ffffff; font-size: 12px; font-weight: bold; margin-left: 7px;
     vertical-align: middle;
   }
-  .pill-cyan { background: #103a52; border-color: #38bdf8; color: #e0f2fe; }
-  .pill-green { background: #113b29; border-color: #4ade80; color: #dcfce7; }
+  .pill-cyan { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
+  .pill-green { background: #15803d; border-color: #4ade80; color: #ffffff; }
   .top-clock {
     display: inline-block; margin-left: 12px; font-size: 16px; font-weight: bold;
     color: #ffffff; letter-spacing: 0.6px; vertical-align: middle;
   }
   .top-ico {
-    display: inline-block; margin-left: 10px; font-size: 13px; color: #7dd3fc;
+    display: inline-block; margin-left: 10px; font-size: 13px; color: #38bdf8;
     vertical-align: middle;
   }
 
   .view {
     position: absolute; left: 32px; top: 76px; right: 32px; bottom: 68px;
     display: none;
-    -o-transition: left 0.16s ease-out;
-    transition: left 0.16s ease-out;
   }
   .view.active { display: block; left: 32px; }
-  .view.active.view-enter { left: 54px; }
-  .view.active.view-enter-back { left: 12px; }
 
   /* Floating Glass Dock Footer with Real-Time Key Feedback */
   .footer {
@@ -115,23 +110,21 @@
   .fk-b { background: #1e3a8a; border-color: #60a5fa; }
   #key-debug {
     display: inline-block; padding: 2px 11px; border-radius: 10px;
-    background: #1b2c45; border: 1px solid #384e6e;
-    color: #b8c9e0; font-size: 12px; font-weight: bold;
-    -o-transition: background-color 0.12s ease-out, border-color 0.12s ease-out;
-    transition: background-color 0.12s ease-out, border-color 0.12s ease-out;
+    background: #000000; border: 1px solid #64748b;
+    color: #e2e8f0; font-size: 12px; font-weight: bold;
   }
   #key-debug.key-flash {
-    background: #0e4f73;
-    border-color: #7dd3fc;
-    color: #ffffff;
+    background: #ffffff;
+    border-color: #38bdf8;
+    color: #000000;
   }
   .conn-pill {
     display: inline-block; padding: 2px 11px; border-radius: 10px; margin-left: 8px;
-    background: #113b29; border: 1px solid #4ade80;
-    color: #bbf7d0; font-size: 12px; font-weight: bold;
+    background: #15803d; border: 1px solid #4ade80;
+    color: #ffffff; font-size: 12px; font-weight: bold;
   }
 
-  /* APPLE tvOS HOME HERO BANNER WITH FAST INTEGER PARALLAX */
+  /* CRISP STATIC HERO BANNER (Zero Repaint Cost During Card Navigation) */
   .hero {
     position: relative; height: 222px; border-radius: 20px;
     margin-bottom: 14px; overflow: hidden;
@@ -141,16 +134,14 @@
     background: url('hero_bg.jpg') no-repeat left center;
     background-size: 1360px 222px;
     z-index: 1;
-    -o-transition: left 0.28s ease-out;
-    transition: left 0.28s ease-out;
   }
   .hero-content {
     position: relative; z-index: 2; padding: 14px 24px 12px 24px; height: 222px;
   }
   .hero-live-badge {
     display: inline-block; padding: 3px 11px; border-radius: 10px;
-    background: #0b1628; border: 1px solid #344a6b;
-    font-size: 11px; font-weight: bold; color: #e2ecf8; letter-spacing: 0.6px;
+    background: #000000; border: 1px solid #38bdf8;
+    font-size: 11px; font-weight: bold; color: #ffffff; letter-spacing: 0.6px;
     margin-bottom: 6px;
   }
   .live-dot {
@@ -161,90 +152,87 @@
     font-size: 27px; color: #ffffff; font-weight: bold; margin-bottom: 3px;
     letter-spacing: 0.2px;
   }
-  .hero-sub { font-size: 13px; color: #b7c8df; margin-bottom: 10px; }
+  .hero-sub { font-size: 13px; color: #e2e8f0; margin-bottom: 10px; }
   .hero-mini-card {
     display: inline-block; min-width: 390px; padding: 10px 14px; border-radius: 14px;
-    background: #0e1b30;
-    border: 1px solid #354c6e;
-    border-top: 2px solid #4f688c;
+    background: #000000;
+    border: 1px solid #64748b;
+    border-top: 2px solid #38bdf8;
     margin-bottom: 8px;
   }
   .hero-feat-title { font-size: 14px; font-weight: bold; color: #ffffff; margin-bottom: 2px; }
-  .hero-feat-sub { font-size: 11px; color: #9db0ca; margin-bottom: 8px; }
+  .hero-feat-sub { font-size: 11px; color: #cbd5e1; margin-bottom: 8px; }
   .hero-btn {
     display: inline-block; padding: 5px 13px; border-radius: 9px; margin-right: 7px;
-    background: #1d2f4a; border: 1px solid #3c5375;
-    color: #e2ecf8; font-size: 12px; font-weight: bold;
-    -o-transition: background-color 0.12s ease-out, border-color 0.12s ease-out;
-    transition: background-color 0.12s ease-out, border-color 0.12s ease-out;
+    background: #334155; border: 1px solid #64748b;
+    color: #ffffff; font-size: 12px; font-weight: bold;
   }
   .hero-btn-primary {
-    background: #e2ecf8; color: #071326; border-color: #ffffff;
+    background: #ffffff; color: #000000; border-color: #ffffff;
   }
   .hero-btn.focus {
-    background: #ffffff; color: #061226; border: 2px solid #38bdf8;
+    background: #0ea5e9; color: #ffffff; border: 2px solid #ffffff;
   }
-  .hero-hints { font-size: 11px; color: #8ea4c2; }
+  .hero-hints { font-size: 11px; color: #cbd5e1; }
 
-  /* 7-CARD tvOS LAUNCHER ROW (Zero-Lag Pre-Blended Tints + Crisp Lift Focus) */
+  /* 7-CARD LAUNCHER ROW (Instant 1-Frame Pure-White Focus + Vivid Slate-Blue Cards) */
   .home-row {
     position: relative; width: 1216px; height: 196px; margin-bottom: 12px;
   }
   .home-card {
     position: relative; float: left; width: 163px; height: 192px; margin-right: 12px;
     border-radius: 18px; padding: 14px 12px; top: 0px;
-    background: #132136;
-    border: 1px solid #2f4361;
-    border-top: 2px solid #4c6487;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-top: 3px solid #64748b;
     z-index: 2;
-    -o-transition: top 0.14s ease-out, background-color 0.14s ease-out, border-color 0.14s ease-out;
-    transition: top 0.14s ease-out, background-color 0.14s ease-out, border-color 0.14s ease-out;
   }
   .home-card.last-card { margin-right: 0; }
-  .hc-tint-tv  { background: #122840; border-top-color: #38bdf8; }
-  .hc-tint-vod { background: #1d1e3d; border-top-color: #a78bfa; }
-  .hc-tint-ser { background: #2c1a35; border-top-color: #f472b6; }
-  .hc-tint-st  { background: #2d1f1b; border-top-color: #fb923c; }
-  .hc-tint-usb { background: #102c2b; border-top-color: #34d399; }
-  .hc-tint-led { background: #2b2318; border-top-color: #fbbf24; }
-  .hc-tint-set { background: #182336; border-top-color: #94a3b8; }
+  .hc-tint-tv  { background: #1e334d; border-top-color: #38bdf8; }
+  .hc-tint-vod { background: #262b47; border-top-color: #a78bfa; }
+  .hc-tint-ser { background: #33243f; border-top-color: #f472b6; }
+  .hc-tint-st  { background: #332924; border-top-color: #fb923c; }
+  .hc-tint-usb { background: #193638; border-top-color: #34d399; }
+  .hc-tint-led { background: #332e20; border-top-color: #fbbf24; }
+  .hc-tint-set { background: #273447; border-top-color: #cbd5e1; }
 
   .home-card.focus {
     top: -6px;
-    background: #17476e;
-    border: 2px solid #7dd3fc;
-    border-top: 2px solid #ffffff;
+    background: #ffffff;
+    border: 3px solid #0ea5e9;
     z-index: 6;
   }
   .hc-icon {
     width: 44px; height: 44px; line-height: 44px; text-align: center;
     border-radius: 12px; font-size: 17px; font-weight: bold;
     margin-bottom: 10px; color: #ffffff;
-    border: 1px solid #6b84a6;
+    border: 1px solid #94a3b8;
   }
-  .ic-tv  { background: #0ea5e9; }
-  .ic-vod { background: #8b5cf6; }
-  .ic-ser { background: #ec4899; }
-  .ic-st  { background: #f97316; }
-  .ic-usb { background: #10b981; font-size: 14px; }
-  .ic-led { background: #f59e0b; }
-  .ic-set { background: #64748b; }
+  .ic-tv  { background: #0284c7; }
+  .ic-vod { background: #7c3aed; }
+  .ic-ser { background: #db2777; }
+  .ic-st  { background: #ea580c; }
+  .ic-usb { background: #059669; font-size: 14px; }
+  .ic-led { background: #d97706; }
+  .ic-set { background: #475569; }
   .hc-title { font-size: 17px; font-weight: bold; color: #ffffff; margin-bottom: 4px; }
-  .hc-desc { font-size: 11px; color: #b8c9e0; line-height: 1.35; height: 45px; overflow: hidden; }
+  .home-card.focus .hc-title { color: #000000; }
+  .hc-desc { font-size: 11px; color: #e2e8f0; line-height: 1.35; height: 45px; overflow: hidden; }
+  .home-card.focus .hc-desc { color: #334155; }
   .hc-meta-row { position: absolute; left: 12px; right: 12px; bottom: 11px; }
   .hc-meta {
     display: inline-block; padding: 3px 9px; border-radius: 8px;
-    background: #0a1426; border: 1px solid #2b3f5e;
-    font-size: 11px; color: #cfe2f7; font-weight: bold;
+    background: #000000; border: 1px solid #475569;
+    font-size: 11px; color: #ffffff; font-weight: bold;
   }
   .home-card.focus .hc-meta {
-    background: #0c3352; border-color: #7dd3fc; color: #ffffff;
+    background: #0284c7; border-color: #0284c7; color: #ffffff;
   }
 
-  /* FEATURED CHANNELS HORIZONTAL RAIL (FAST INTEGER SCROLL) */
+  /* FEATURED CHANNELS HORIZONTAL RAIL (INSTANT ZERO-LAG INTEGER SCROLL) */
   .rail-section { position: relative; width: 1216px; height: 124px; }
   .rail-hdr {
-    font-size: 12px; font-weight: bold; color: #9db2ce; letter-spacing: 1.2px;
+    font-size: 12px; font-weight: bold; color: #cbd5e1; letter-spacing: 1.2px;
     text-transform: uppercase; margin-bottom: 8px;
   }
   .rail-viewport {
@@ -252,40 +240,39 @@
   }
   #home-rail-track {
     position: absolute; left: 0px; top: 4px; height: 88px; white-space: nowrap;
-    -o-transition: left 0.18s ease-out;
-    transition: left 0.18s ease-out;
   }
   .rail-tile {
     position: relative; top: 0px;
-    -o-transition: top 0.13s ease-out, background-color 0.13s ease-out, border-color 0.13s ease-out;
-    transition: top 0.13s ease-out, background-color 0.13s ease-out, border-color 0.13s ease-out;
     display: inline-block; width: 224px; height: 82px; margin-right: 14px;
     border-radius: 14px; padding: 12px 14px; vertical-align: top;
-    background: #132136;
-    border: 1px solid #2d405e;
-    border-top: 2px solid #486082;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-top: 2px solid #64748b;
   }
   .rail-tile.focus {
-    top: -3px;
-    background: #17476e;
-    border: 2px solid #7dd3fc;
-    border-top: 2px solid #ffffff;
+    top: -4px;
+    background: #ffffff;
+    border: 3px solid #0ea5e9;
   }
   .rt-logo {
     float: left; width: 52px; height: 52px; line-height: 52px; text-align: center;
-    border-radius: 10px; background: #091222;
-    border: 1px solid #2c405e;
-    font-size: 13px; font-weight: bold; color: #7dd3fc; margin-right: 12px;
+    border-radius: 10px; background: #000000;
+    border: 1px solid #475569;
+    font-size: 13px; font-weight: bold; color: #38bdf8; margin-right: 12px;
     overflow: hidden;
   }
+  .rail-tile.focus .rt-logo { background: #0284c7; border-color: #0284c7; color: #ffffff; }
   .rt-body { overflow: hidden; padding-top: 2px; }
   .rt-name {
     font-size: 14px; font-weight: bold; color: #ffffff;
     white-space: nowrap; overflow: hidden; margin-bottom: 4px;
   }
-  .rt-cat { font-size: 11px; color: #9ab0cc; white-space: nowrap; overflow: hidden; margin-bottom: 8px; }
-  .rt-bar-bg { width: 100%; height: 4px; border-radius: 3px; background: #213452; overflow: hidden; }
-  .rt-bar-fill { height: 4px; background: #38bdf8; border-radius: 3px; }
+  .rail-tile.focus .rt-name { color: #000000; }
+  .rt-cat { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; margin-bottom: 8px; }
+  .rail-tile.focus .rt-cat { color: #334155; }
+  .rt-bar-bg { width: 100%; height: 4px; border-radius: 3px; background: #334155; overflow: hidden; }
+  .rail-tile.focus .rt-bar-bg { background: #cbd5e1; }
+  .rt-bar-fill { height: 4px; background: #0ea5e9; border-radius: 3px; }
 
   /* 3-COLUMN GLASS IPTV LAYOUT (Full-Height Balanced Proportions) */
   .panel {
@@ -303,21 +290,20 @@
     display: block; width: 100%; height: 41px; line-height: 21px;
     padding: 9px 14px; margin-bottom: 4px; border-radius: 8px;
     font-size: 16px; color: #e2ecf8;
-    background: #172438;
-    border: 1px solid #25344d;
+    background: #1e293b;
+    border: 1px solid #334155;
     white-space: nowrap; overflow: hidden;
-    -o-transition: padding-left 0.1s ease-out, background-color 0.1s ease-out;
-    transition: padding-left 0.1s ease-out, background-color 0.1s ease-out;
   }
   .row-item.focus {
-    background: #edf4fc;
-    color: #061226; font-weight: bold;
+    background: #ffffff;
+    color: #000000; font-weight: bold;
     border-color: #ffffff;
-    padding-left: 16px;
+    border-left: 5px solid #0284c7;
   }
   .row-item.sel {
-    background: #163b59;
-    border-color: #38bdf8;
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #7dd3fc;
   }
   .row-item.playing {
     border-left: 5px solid #4ade80;
@@ -420,20 +406,18 @@
   #mini-banner {
     position: absolute; left: 44px; bottom: 26px; right: 44px; height: 136px;
     border-radius: 22px; padding: 14px 24px; z-index: 30; display: none;
-    -o-transition: bottom 0.16s ease-out;
-    transition: bottom 0.16s ease-out;
   }
-  #mini-title { font-size: 24px; font-weight: bold; color: #fff; float: left; }
+  #mini-title { font-size: 24px; font-weight: bold; color: #ffffff; float: left; }
   #mini-tech { float: right; padding-top: 3px; }
   .tech-chip {
     display: inline-block; padding: 3px 9px; border-radius: 10px; margin-left: 6px;
-    background: #143652; border: 1px solid #4fa8d6;
-    color: #e0f2fe; font-size: 13px; font-weight: bold;
+    background: #0284c7; border: 1px solid #7dd3fc;
+    color: #ffffff; font-size: 13px; font-weight: bold;
   }
-  #mini-epg { clear: both; padding-top: 8px; font-size: 16px; color: #f8fafc; }
-  #mini-prog-bg { width: 100%; height: 6px; border-radius: 4px; background: #26364d; margin: 6px 0; overflow: hidden; }
-  #mini-prog-fill { height: 6px; width: 0%; background: #38bdf8; -o-transition: width 0.25s ease-out; transition: width 0.25s ease-out; }
-  #mini-sub { font-size: 14px; color: #b7c8df; margin-top: 2px; }
+  #mini-epg { clear: both; padding-top: 8px; font-size: 16px; color: #ffffff; }
+  #mini-prog-bg { width: 100%; height: 6px; border-radius: 4px; background: #334155; margin: 6px 0; overflow: hidden; }
+  #mini-prog-fill { height: 6px; width: 0%; background: #38bdf8; }
+  #mini-sub { font-size: 14px; color: #cbd5e1; margin-top: 2px; }
   #zap-osd {
     position: absolute; right: 48px; top: 36px; padding: 12px 24px;
     border-radius: 20px; font-size: 32px; font-weight: bold; color: #fff;
@@ -1700,32 +1684,14 @@
     }, 2000);
   }
 
-  var viewAnimTimer = null;
-
   function switchView(v) {
     if (catFetchTimer) { clearTimeout(catFetchTimer); catFetchTimer = null; }
     if (mediaInfoTimer) { clearTimeout(mediaInfoTimer); mediaInfoTimer = null; }
-    if (viewAnimTimer) { clearTimeout(viewAnimTimer); viewAnimTimer = null; }
     stopHwLiveTimer();
-    var prevV = currentView;
     currentView = v;
     var views = ["home", "iptv", "vod", "series", "seyirturk", "usb", "settings"];
-    var enterCls = (v === "home" && prevV !== "home") ? "view active view-enter-back" : "view active view-enter";
-    var activeEl = null;
     for (var i = 0; i < views.length; i++) {
-      var el = document.getElementById("view-" + views[i]);
-      if (views[i] === v) {
-        el.className = (prevV !== v) ? enterCls : "view active";
-        activeEl = el;
-      } else {
-        el.className = "view";
-      }
-    }
-    if (activeEl && prevV !== v) {
-      viewAnimTimer = setTimeout(function() {
-        viewAnimTimer = null;
-        if (currentView === v && activeEl) activeEl.className = "view active";
-      }, 20);
+      document.getElementById("view-" + views[i]).className = (views[i] === v) ? "view active" : "view";
     }
     var labels = { home: "Ana Ekran", iptv: "Canlı TV", vod: "Filmler", series: "Diziler", seyirturk: "SeyirTURK", usb: "USB Medya", settings: "Ayarlar & OTA" };
     document.getElementById("page-crumb").innerHTML = labels[v];
@@ -1764,17 +1730,24 @@
     }
   }
 
+  var lastHomePlKey = "";
+  var lastHomeFeatKey = "";
+
   function renderHome() {
     var liveCnt = iptvData.total_live || iptvData.channels.length || 0;
     var plName = iptvData.playlist_name || "Canlı Liste";
-    var hdrPl = document.getElementById("hdr-pl");
-    if (hdrPl) hdrPl.innerHTML = plName + " (" + liveCnt + " Kanal)";
-    var subLine = document.getElementById("hero-sub-line");
-    if (subLine) subLine.innerHTML = plName + " • " + liveCnt + " Canlı Kanal ve Zengin Medya Kütüphanesi";
-    var tvMeta = document.getElementById("hc-tv-meta");
-    if (tvMeta) tvMeta.innerHTML = liveCnt + " Canlı Kanal";
+    var plKey = plName + "|" + liveCnt;
+    if (lastHomePlKey !== plKey) {
+      lastHomePlKey = plKey;
+      var hdrPl = document.getElementById("hdr-pl");
+      if (hdrPl) hdrPl.innerHTML = plName + " (" + liveCnt + " Kanal)";
+      var subLine = document.getElementById("hero-sub-line");
+      if (subLine) subLine.innerHTML = plName + " • " + liveCnt + " Canlı Kanal ve Zengin Medya Kütüphanesi";
+      var tvMeta = document.getElementById("hc-tv-meta");
+      if (tvMeta) tvMeta.innerHTML = liveCnt + " Canlı Kanal";
+    }
 
-    // Update 7 tvOS launcher cards
+    // Update 7 launcher cards (only touch DOM when focus actually changed!)
     for (var i = 0; i < HOME_CARD_COUNT; i++) {
       var cEl = document.getElementById("hc-" + i);
       if (!cEl) continue;
@@ -1783,22 +1756,27 @@
       if (cEl.className !== cls) cEl.className = cls;
     }
 
-    // Build / update Featured Channels horizontal rail
+    // Build / update Featured Channels horizontal rail (only update text when featured item changed!)
     pickFeaturedChannels();
     var featCh = homeRailItems[homeRailIdx] || homeRailItems[0] || null;
-    var ftEl = document.getElementById("hero-feat-title");
-    var fsEl = document.getElementById("hero-feat-sub");
-    if (featCh) {
-      if (ftEl) ftEl.innerHTML = featCh.name + " • Canlı Yayın";
-      if (fsEl) fsEl.innerHTML = (featCh.category || "Canlı TV") + " • Kanal #" + featCh.id + (featCh.fav ? " • ★ Favori" : "");
-    } else {
-      if (ftEl) ftEl.innerHTML = "KESKIN TV Canlı Yayın";
-      if (fsEl) fsEl.innerHTML = "Kanallar yükleniyor...";
+    var fKey = featCh ? (featCh.id + "|" + (featCh.fav ? 1 : 0)) : "none";
+    if (lastHomeFeatKey !== fKey) {
+      lastHomeFeatKey = fKey;
+      var ftEl = document.getElementById("hero-feat-title");
+      var fsEl = document.getElementById("hero-feat-sub");
+      var hb2 = document.getElementById("hb-2");
+      if (featCh) {
+        if (ftEl) ftEl.innerHTML = featCh.name + " • Canlı Yayın";
+        if (fsEl) fsEl.innerHTML = (featCh.category || "Canlı TV") + " • Kanal #" + featCh.id + (featCh.fav ? " • ★ Favori" : "");
+        if (hb2) hb2.innerHTML = featCh.fav ? "★ Favorilerde" : "+ Favorilere Ekle";
+      } else {
+        if (ftEl) ftEl.innerHTML = "KESKIN TV Canlı Yayın";
+        if (fsEl) fsEl.innerHTML = "Kanallar yükleniyor...";
+        if (hb2) hb2.innerHTML = "+ Favorilere Ekle";
+      }
     }
 
     // Update 3 Hero action buttons
-    var hb2 = document.getElementById("hb-2");
-    if (hb2) hb2.innerHTML = (featCh && featCh.fav) ? "★ Favorilerde" : "+ Favorilere Ekle";
     for (var b = 0; b < 3; b++) {
       var bEl = document.getElementById("hb-" + b);
       if (!bEl) continue;
@@ -1839,15 +1817,9 @@
       var maxScroll = Math.max(0, homeRailItems.length * tileW - 1200);
       var targetX = Math.max(0, (homeRailIdx - 2) * tileW);
       if (targetX > maxScroll) targetX = maxScroll;
-      track.style.left = (-targetX) + "px";
+      var newLeft = (-targetX) + "px";
+      if (track.style.left !== newLeft) track.style.left = newLeft;
     }
-
-    // Slow parallax shift on hero backdrop based on active focus position
-    var px = 0;
-    if (homeZone === "cards") px = Math.round((homeIdx - 3) * -12);
-    else if (homeZone === "rail") px = Math.round((Math.min(homeRailIdx, 8) - 4) * -10);
-    else if (homeZone === "hero") px = Math.round((heroBtnIdx - 1) * -12);
-    updateHeroParallax(px);
   }
 
   var lastLoadedIptvCat = "";
